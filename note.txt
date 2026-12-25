@@ -1,0 +1,10 @@
+How to build and flash (to save changes):
+Make sure the watch is plugged into your computer
+Run these
+conda deactivate
+export PATH="/Library/Frameworks/Python.framework/Versions/3.12/bin:$PATH"
+. ~/esp/esp-idf/export.sh
+cd ~/Desktop/ArtemisFirmware/GC_Artemis-Firmware
+ls /dev/cu.usb*
+idf.py -p /dev/cu.usbmodemXXXX build flash
+(replace the XXXX with whatever you got previously)

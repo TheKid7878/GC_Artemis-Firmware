@@ -1,4 +1,4 @@
-//----------- HOME SCREEN -----------------------------
+//----------- LOCK SCREEN UI -----------------------------
 
 #include "LockSkin.h"
 #include "Filepaths.hpp"
@@ -399,6 +399,10 @@ void LockSkin::setDateLabel(){
 	std::string dateString;
 	if(tm.tm_mon == 11 && tm.tm_mday == 25){
 		dateString = "MERRY CHRISTMAS " + std::to_string(tm.tm_year + 1900); //displays MERRY CHRISTMAS if it's the 25th of December, keeps the year the same
+	}else if(tm.tm_mon == 0 && tm.tm_mday == 1){
+		dateString = "HAPPY NEW YEAR " + std::to_string(tm.tm_year + 1900); //displays MERRY CHRISTMAS if it's the 25th of December, keeps the year the same
+	}else if(tm.tm_mon == 10 && tm.tm_mday == 9){
+		dateString = "HAPPY BIRTHDAY " + std::to_string(tm.tm_year + 1900); //displays MERRY CHRISTMAS if it's the 25th of December, keeps the year the same
 	}else{
 		constexpr static const char* months[] = {"JAN", "FEB", "MAR", "APR", "MAY", "JUN", "JUL", "AUG", "SEP", "OCT", "NOV", "DEC"};
 
