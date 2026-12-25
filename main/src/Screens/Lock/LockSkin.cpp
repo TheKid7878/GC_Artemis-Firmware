@@ -1,3 +1,5 @@
+//----------- HOME SCREEN -----------------------------
+
 #include "LockSkin.h"
 #include "Filepaths.hpp"
 #include "Settings/Settings.h"
@@ -394,16 +396,21 @@ void LockSkin::setDateLabel(){
 
 	const tm tm = time->getTime();
 
-	constexpr static const char* months[] = {"JAN", "FEB", "MAR", "APR", "MAY", "JUN", "JUL", "AUG", "SEP", "OCT", "NOV", "DEC"};
+	std::string dateString;
+	if(tm.tm_mon == 11 && tm.tm_mday == 25){
+		dateString = "MERRY CHRISTMAS " + std::to_string(tm.tm_year + 1900); //displays MERRY CHRISTMAS if it's the 25th of December, keeps the year the same
+	}else{
+		constexpr static const char* months[] = {"JAN", "FEB", "MAR", "APR", "MAY", "JUN", "JUL", "AUG", "SEP", "OCT", "NOV", "DEC"};
 
-	const std::string day = std::to_string(tm.tm_mday) +
-							(tm.tm_mday % 10 == 1 && tm.tm_mday / 10 != 1 ? "ST" :
-							 tm.tm_mday % 10 == 2 && tm.tm_mday / 10 != 1 ? "ND" :
-							 tm.tm_mday % 10 == 3 && tm.tm_mday / 10 != 1 ? "RD" : "TH");
-	const std::string month = months[tm.tm_mon];
+		const std::string day = std::to_string(tm.tm_mday) +
+								(tm.tm_mday % 10 == 1 && tm.tm_mday / 10 != 1 ? "ST" :
+								 tm.tm_mday % 10 == 2 && tm.tm_mday / 10 != 1 ? "ND" :
+								 tm.tm_mday % 10 == 3 && tm.tm_mday / 10 != 1 ? "RD" : "TH");
+		const std::string month = months[tm.tm_mon];
 
-	const std::string dateString = (settings->get().dateFormat == DateFormat::Regular ? day : month) + " " +
-								   (settings->get().dateFormat == DateFormat::Regular ? month : day) + " " + std::to_string(tm.tm_year + 1900);
+		dateString = (settings->get().dateFormat == DateFormat::Regular ? day : month) + " " +
+					 (settings->get().dateFormat == DateFormat::Regular ? month : day) + " " + std::to_string(tm.tm_year + 1900);
+	}
 
 	lv_label_set_text(date, dateString.c_str());
 }

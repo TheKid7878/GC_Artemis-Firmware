@@ -1,3 +1,5 @@
+//----------- MAIN MENU /w SCROLLABLE APPS -----------------------------
+
 #ifndef CLOCKSTAR_FIRMWARE_MAINMENU_H
 #define CLOCKSTAR_FIRMWARE_MAINMENU_H
 
