@@ -334,7 +334,7 @@ struct SettingsStruct {
 	uint8_t sleepTime = 1;
 	bool ledEnable = true;
 	bool motionDetection = true;
-	bool screenRotate = true;
+	bool screenRotate = true; //left-hand mode by default ;)
 	bool timeFormat24h = false;
 	DateFormat dateFormat = DateFormat::Regular;
 	ThemeStruct themeData = Default;
